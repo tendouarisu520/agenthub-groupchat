@@ -1,0 +1,8 @@
+# 运行时产生的东西：聊天记录、访问口令、附件、独立副本。不要提交
+/data/
+# 试用房间的工作目录
+/sandbox/
+# 自己放进来的 agent 程序
+/agents/
+node_modules/
+*.log
