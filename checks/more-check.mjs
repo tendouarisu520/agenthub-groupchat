@@ -384,6 +384,7 @@ try {
     G(C1, '-c', 'user.name=agent', '-c', 'user.email=agent@localhost', '-c', 'core.hooksPath=' + path.join(TMP, 'nohooks'), 'add', '-A'); G(C1, '-c', 'user.name=agent', '-c', 'user.email=agent@localhost', '-c', 'core.hooksPath=' + path.join(TMP, 'nohooks'), 'commit', '-q', '-m', 'agent 自己提交了');
     await turn('@alpha #写(after.txt|提交之后又写的\\n)', 'fake1', 2);
     ok('它在副本里自己做了 git 提交：没合并的改动照样列得出来', (await cp('fake1')).files.map(f => f.path).sort().join() === 'after.txt,fake_fake1.txt');
+    await sleep(900);   // 存盘会攒 0.7 秒再写，等它写完再强行结束
     await stop(); start(); await login(); c = await cp('fake1');
     ok('Hub 重启：副本和里面没合并的改动都还在', c && c.n === 2 && has(C1, 'after.txt'), c);
     e = await act('copyMerge', { r: CR, a: 'fake1', paths: ['after.txt'] }); c = await cp('fake1');
